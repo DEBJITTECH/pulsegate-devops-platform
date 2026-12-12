@@ -25,6 +25,39 @@
 
 ---
 
+## 💡 How This Project Works (Simple Plain-English Guide)
+
+If you want to explain this entire project in an interview—or understand it quickly without DevOps jargon—think of **PulseGate** as a **Smart Bouncer + Delivery Desk** for apps:
+
+- When apps send webhook notifications (like *"invoice paid"* or *"order created"*), too many requests at once can crash the receiving server.
+- **PulseGate** sits in front: it checks how many events a tenant has sent in the last minute. If they are within their limit, it delivers the event (`202 Accepted`); if they send too many, it politely blocks the extra traffic (`429 Too Many Requests`).
+
+### 🧩 Every Part of the Project in Plain English
+
+| Layer | Real Tool | Simple Role ("What It Actually Does") |
+|---|---|---|
+| **Control Desk (UI)** | React + Nginx (`app/frontend`) | The web dashboard at `http://localhost:8080` where you set limits, trigger test bursts, and watch live charts. |
+| **Traffic Controller (API)** | FastAPI (`app/backend`) | Receives incoming webhook events, asks Redis if the tenant still has quota, and saves logs to PostgreSQL. |
+| **Fast Stopwatch** | Redis (`redis:7-alpine`) | Counts requests per tenant in memory in milliseconds and resets the counter every 60 seconds. |
+| **Permanent Ledger** | PostgreSQL / AWS RDS | Stores registered webhook URLs and an audit history of every delivered (`202`) or blocked (`429`) event. |
+| **Cloud Blueprint Robot** | Terraform (`infra/terraform`) | Automatically builds the entire AWS environment (VPC network, EKS Kubernetes cluster, private database, ECR, and OIDC security) from code. |
+| **Security Inspectors** | Trivy + Checkov (`.github/workflows`) | Automatically scan code, Docker images, and Terraform files for vulnerabilities before anything is allowed to deploy. |
+| **Auto-Sync Butler** | ArgoCD + Helm (`deploy/`) | Watches this GitHub repo; whenever a new Docker image tag is committed, ArgoCD runs DB migrations first and rolls out the update with zero downtime. |
+| **Heartbeat Monitor** | Prometheus + Grafana + k6 | Watches request speed, error rates, and throttling live—and triggers Kubernetes HPA to add more backend pods automatically under heavy traffic. |
+
+### 🖱️ What Happens When You Click **"⚡ Simulate 6x Burst"** in the UI?
+
+```text
+1. React UI sends 6 webhook events to /api/v1/events
+2. Nginx forwards /api/* safely to the FastAPI backend
+3. FastAPI asks Redis: "Has this tenant exceeded their per-minute limit?"
+   ├─► First N requests: Allowed (HTTP 202) ─► Logged in PostgreSQL ─► Green bar on timeline
+   └─► Extra requests:  Blocked (HTTP 429) ─► Logged in PostgreSQL ─► Red bar on timeline
+4. Prometheus scrapes /metrics every 10–15s so traffic spikes show up immediately
+```
+
+---
+
 ## 🛠️ Tech Stack Used
 
 ### 🚀 Core Application & Container Stack
