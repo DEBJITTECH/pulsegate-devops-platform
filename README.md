@@ -214,7 +214,7 @@ k6 run loadtest/k6-rate-limit-test.js
 ```bash
 cd infra/terraform
 cp terraform.tfvars.example terraform.tfvars
-# Edit github_repository = "your-username/pulsegate-devops-platform"
+# Edit github_repository if forked (defaults to DEBJITTECH/pulsegate-devops-platform)
 
 terraform init
 terraform fmt -check -recursive

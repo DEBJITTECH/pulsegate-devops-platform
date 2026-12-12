@@ -43,5 +43,5 @@ variable "eks_node_instance_types" {
 variable "github_repository" {
   description = "GitHub repository allowed to assume the OIDC deploy role (owner/repo)"
   type        = string
-  default     = "your-github-username/pulsegate-devops-platform"
+  default     = "DEBJITTECH/pulsegate-devops-platform"
 }

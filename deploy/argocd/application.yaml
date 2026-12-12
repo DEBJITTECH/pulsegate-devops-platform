@@ -8,7 +8,7 @@ metadata:
 spec:
   project: pulsegate
   source:
-    repoURL: "https://github.com/your-github-username/pulsegate-devops-platform.git"
+    repoURL: "https://github.com/DEBJITTECH/pulsegate-devops-platform.git"
     targetRevision: main
     path: deploy/helm/pulsegate
     helm:
