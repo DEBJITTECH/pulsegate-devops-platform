@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" rx="16" fill="#0b1120"/>
+  <text x="600" y="42" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" font-weight="700">PulseGate AWS Cloud &amp; Kubernetes Architecture</text>
+  <text x="600" y="66" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14">VPC Isolation • EKS Private Subnets • KMS-Encrypted RDS • External Secrets • ArgoCD GitOps</text>
+
+  <!-- External Actors -->
+  <rect x="35" y="110" width="180" height="85" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="125" y="145" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">End Users / k6</text>
+  <text x="125" y="168" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">HTTPS Traffic &amp; Events</text>
+
+  <rect x="35" y="250" width="180" height="105" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="125" y="285" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">GitHub Actions</text>
+  <text x="125" y="308" text-anchor="middle" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="12">OIDC Role (No Static Keys)</text>
+  <text x="125" y="328" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Checkov • Trivy • Push ECR</text>
+
+  <rect x="35" y="405" width="180" height="85" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="125" y="440" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Amazon ECR</text>
+  <text x="125" y="463" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12">Immutable Tags + Scan</text>
+
+  <rect x="35" y="535" width="180" height="90" rx="12" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+  <text x="125" y="570" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Secrets Manager</text>
+  <text x="125" y="592" text-anchor="middle" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="12">KMS-Encrypted RDS DSN</text>
+
+  <!-- AWS VPC Container -->
+  <rect x="265" y="95" width="900" height="550" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="290" y="125" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">AWS VPC (10.20.0.0/16) — Multi-AZ</text>
+
+  <!-- Public Subnet -->
+  <rect x="290" y="145" width="210" height="175" rx="12" fill="#111827" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="395" y="170" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Public Subnets</text>
+  <rect x="310" y="190" width="170" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="395" y="217" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">AWS ALB Ingress</text>
+  <text x="395" y="236" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">TLS Termination + Routing</text>
+  <rect x="310" y="262" width="170" height="42" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="395" y="288" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">NAT Gateway</text>
+
+  <!-- Private EKS Subnets -->
+  <rect x="525" y="145" width="615" height="335" rx="12" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+  <text x="545" y="170" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Private Subnets — AWS EKS 1.31 Cluster</text>
+
+  <!-- ArgoCD + ESO -->
+  <rect x="545" y="190" width="170" height="75" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="630" y="218" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">ArgoCD GitOps</text>
+  <text x="630" y="238" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Auto-Sync • Self-Heal</text>
+  <text x="630" y="253" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">PreSync Migration Hook</text>
+
+  <rect x="545" y="380" width="170" height="75" rx="10" fill="#1e293b" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="630" y="408" text-anchor="middle" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">External Secrets</text>
+  <text x="630" y="428" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Syncs pulsegate-db-secret</text>
+  <text x="630" y="443" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">No static K8s secrets in Git</text>
+
+  <!-- App Pods -->
+  <rect x="745" y="190" width="180" height="75" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="835" y="218" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">React Frontend</text>
+  <text x="835" y="238" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Unprivileged Nginx :8080</text>
+  <text x="835" y="253" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11">/api proxy to Backend</text>
+
+  <rect x="745" y="290" width="180" height="90" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="835" y="318" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">FastAPI Backend</text>
+  <text x="835" y="338" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11">HPA (2–10 pods) + PDB</text>
+  <text x="835" y="355" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">/healthz • /readyz • /metrics</text>
+
+  <rect x="955" y="290" width="165" height="90" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="1037" y="318" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Redis Cache</text>
+  <text x="1037" y="338" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Sliding Rate-Limit Store</text>
+  <text x="1037" y="355" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11">NetworkPolicy Isolated</text>
+
+  <rect x="955" y="190" width="165" height="75" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="1037" y="218" text-anchor="middle" fill="#fdba74" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Prometheus</text>
+  <text x="1037" y="238" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">+ Grafana &amp; Alerts</text>
+  <text x="1037" y="253" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Scrapes /metrics (15s)</text>
+
+  <rect x="745" y="400" width="375" height="55" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="932" y="424" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">PreSync DB Migration Job (migrations/init.sql)</text>
+  <text x="932" y="442" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Runs schema migrations before backend pods roll out</text>
+
+  <!-- Isolated DB Subnets -->
+  <rect x="525" y="505" width="615" height="115" rx="12" fill="#111827" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="545" y="530" fill="#a5b4fc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Isolated Database Subnets (No Public Route)</text>
+  <rect x="575" y="545" width="515" height="58" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="832" y="570" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Amazon RDS PostgreSQL 16 (KMS Encrypted)</text>
+  <text x="832" y="590" text-anchor="middle" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="12">Security Group :5432 restricted strictly to EKS Node &amp; Cluster SGs</text>
+
+  <!-- Connections -->
+  <line x1="215" y1="152" x2="305" y2="215" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="215" y1="315" x2="215" y2="400" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="480" y1="220" x2="740" y2="220" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="835" y1="265" x2="835" y2="285" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="925" y1="335" x2="950" y2="335" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="1037" y1="265" x2="925" y2="305" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowAmber)"/>
+  <line x1="215" y1="580" x2="540" y2="425" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <line x1="835" y1="455" x2="835" y2="540" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="715" y1="227" x2="740" y2="227" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+</svg>

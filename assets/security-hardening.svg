@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+  <rect width="1200" height="340" rx="16" fill="#0b1120"/>
+  <text x="600" y="38" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="700">Hardening Upgrades Over Standard Tutorial Setups</text>
+  <text x="600" y="60" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Combining Project 36 (AWS EKS + RDS + OIDC) &amp; Project 40 (DevSecOps + ArgoCD + Monitoring) while fixing real security gaps</text>
+
+  <!-- Row Headers -->
+  <rect x="40" y="88" width="540" height="225" rx="12" fill="#1f1218" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="310" y="116" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Common Tutorial Gaps</text>
+  <g fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">
+    <text x="65" y="152">✗ RDS Security Group allows 0.0.0.0/0 on port 5432</text>
+    <text x="65" y="186">✗ OIDC / IAM policies use Resource = "*"</text>
+    <text x="65" y="220">✗ Static Kubernetes secrets.yaml committed in Git</text>
+    <text x="65" y="254">✗ Manual eksctl + Jenkins gitUsernamePassword pushes</text>
+    <text x="65" y="288">✗ Generic Netflix / Swiggy / Blog tutorial clones</text>
+  </g>
+
+  <rect x="620" y="88" width="540" height="225" rx="12" fill="#0f231e" stroke="#10b981" stroke-width="1.5"/>
+  <text x="890" y="116" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">PulseGate Production Pattern</text>
+  <g fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">
+    <text x="645" y="152">✓ RDS SG locked strictly to EKS Node &amp; Cluster SGs</text>
+    <text x="645" y="186">✓ OIDC IAM scoped to exact ECR repo &amp; EKS cluster ARNs</text>
+    <text x="645" y="220">✓ External Secrets Operator syncs KMS-encrypted AWS Secrets</text>
+    <text x="645" y="254">✓ 100% Modular Terraform + Checkov + OIDC + ArgoCD</text>
+    <text x="645" y="288">✓ Original load-testable Rate Limiter + Webhook Gateway</text>
+  </g>
+</svg>
