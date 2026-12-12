@@ -13,6 +13,13 @@
   <img src="https://img.shields.io/badge/Prometheus%20%2B%20Grafana-Observability-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" />
 </p>
 
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" alt="MIT License" /></a>
+  <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributions-Welcome-ff69b4?style=for-the-badge&logo=gitbook&logoColor=white" alt="Contributing" /></a>
+  <a href="./CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-Enforced-blueviolet?style=for-the-badge" alt="Code of Conduct" /></a>
+  <a href="./SECURITY.md"><img src="https://img.shields.io/badge/Security-Policy-0ea5e9?style=for-the-badge&logo=shield&logoColor=white" alt="Security Policy" /></a>
+</p>
+
 > [!IMPORTANT]
 > **PulseGate** is a cloud-native **3-tier API Rate Limiter & Webhook Delivery Gateway** (React + FastAPI + Redis + PostgreSQL) designed to showcase real-world **Platform Engineering, DevSecOps, and GitOps** practices end to end—combining **modular AWS Terraform + OIDC + RDS** with **shift-left security scanning, ArgoCD auto-sync, and Prometheus/Grafana observability**.
 
@@ -338,5 +345,18 @@ terraform destroy -auto-approve
 ├── infra/terraform/            # Modular AWS VPC, EKS, private KMS RDS, ECR, and GitHub OIDC
 ├── loadtest/                   # k6 burst load test script
 ├── docker-compose.yml          # One-command local full-stack environment
+├── CODE_OF_CONDUCT.md          # Community behavior standards
+├── CONTRIBUTING.md             # Branch, security, and CI contribution rules
+├── LICENSE                     # MIT License
+├── SECURITY.md                 # Vulnerability reporting and CI security policy
 └── sonar-project.properties    # SonarQube analysis configuration
 ```
+
+---
+
+## 📜 Governance, Rules & License
+
+- **License:** Distributed under the [MIT License](./LICENSE).
+- **Contributing Rules:** See [CONTRIBUTING.md](./CONTRIBUTING.md) for branch conventions, least-privilege IaC/container rules, and required CI checks.
+- **Code of Conduct:** Participation is governed by [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+- **Security Policy:** See [SECURITY.md](./SECURITY.md) for vulnerability disclosure guidelines.
