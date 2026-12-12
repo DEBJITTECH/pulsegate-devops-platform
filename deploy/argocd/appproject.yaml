@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: pulsegate
+  namespace: argocd
+spec:
+  description: PulseGate 3-tier platform project
+  sourceRepos:
+    - "https://github.com/your-github-username/pulsegate-devops-platform.git"
+  destinations:
+    - namespace: pulsegate
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

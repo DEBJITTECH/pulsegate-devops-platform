@@ -1,0 +1,25 @@
+backend:
+  replicas: 2
+  resources:
+    requests:
+      cpu: 150m
+      memory: 192Mi
+    limits:
+      cpu: 600m
+      memory: 512Mi
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 65
+
+externalSecrets:
+  enabled: true
+  secretStoreName: aws-secrets-manager
+  awsSecretKey: pulsegate-prod/rds/database-url
+
+ingress:
+  enabled: true
+  className: alb
+  host: pulsegate.example.com

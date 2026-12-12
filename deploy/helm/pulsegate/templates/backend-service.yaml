@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pulsegate-backend
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: pulsegate-backend
+    {{- include "pulsegate.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    app: pulsegate-backend
+  ports:
+    - name: http
+      port: {{ .Values.backend.port }}
+      targetPort: http

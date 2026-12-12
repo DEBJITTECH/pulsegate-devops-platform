@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pulsegate-redis-isolation
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "pulsegate.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app: pulsegate-redis
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: pulsegate-backend
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.port }}

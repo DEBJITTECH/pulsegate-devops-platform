@@ -1,0 +1,55 @@
+namespace: pulsegate
+
+backend:
+  image:
+    repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/pulsegate-backend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  port: 8000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+frontend:
+  image:
+    repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/pulsegate-frontend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  port: 8080
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+redis:
+  enabled: true
+  image: redis:7-alpine
+  port: 6379
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+externalSecrets:
+  enabled: true
+  secretStoreName: aws-secrets-manager
+  awsSecretKey: pulsegate-prod/rds/database-url
+
+fallbackDatabaseUrl: "postgresql+psycopg://pulsegate:changeme@postgres:5432/pulsegate"
+
+ingress:
+  enabled: true
+  className: alb
+  host: pulsegate.example.com
+  certificateArn: ""

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pulsegate-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "pulsegate.labels" . | nindent 4 }}
+data:
+  AUTO_INIT_DB: "false"
+  REDIS_URL: "redis://pulsegate-redis:{{ .Values.redis.port }}/0"
+  CORS_ORIGINS: "https://{{ .Values.ingress.host }}"

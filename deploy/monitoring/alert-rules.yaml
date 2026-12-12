@@ -1,0 +1,28 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: pulsegate-alerts
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: pulsegate.rules
+      rules:
+        - alert: PulseGateHigh5xxRate
+          expr: |
+            sum(rate(pulsegate_http_requests_total{status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(pulsegate_http_requests_total[5m])), 1) > 0.05
+          for: 3m
+          labels:
+            severity: critical
+          annotations:
+            summary: "PulseGate 5xx error rate exceeded 5%"
+        - alert: PulseGateRateLimitSurge
+          expr: sum(rate(pulsegate_rate_limit_decisions_total{decision="throttled"}[5m])) > 10
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High webhook throttling rate detected across tenants"

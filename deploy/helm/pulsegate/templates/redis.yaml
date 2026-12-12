@@ -1,0 +1,54 @@
+{{- if .Values.redis.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulsegate-redis
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: pulsegate-redis
+    {{- include "pulsegate.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pulsegate-redis
+  template:
+    metadata:
+      labels:
+        app: pulsegate-redis
+    spec:
+      containers:
+        - name: redis
+          image: {{ .Values.redis.image }}
+          ports:
+            - containerPort: {{ .Values.redis.port }}
+          readinessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pulsegate-redis
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: pulsegate-redis
+    {{- include "pulsegate.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    app: pulsegate-redis
+  ports:
+    - name: redis
+      port: {{ .Values.redis.port }}
+      targetPort: {{ .Values.redis.port }}
+{{- end }}
