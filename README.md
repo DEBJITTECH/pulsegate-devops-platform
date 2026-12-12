@@ -58,6 +58,33 @@ If you want to explain this entire project in an interview—or understand it qu
 
 ---
 
+<h2 id="ui-preview">🖥️ Real-Time Project UI Experience</h2>
+
+Get an instant visual feel for the live **PulseGate Control Plane** (`http://localhost:8080`)—no setup required to preview how the telemetry, rate limiter, and audit trail work together:
+
+### 1️⃣ Live Telemetry Dashboard, KPIs & Traffic Breakdown
+> Real-time KPI cards, `3s` auto-refreshing telemetry, SVG event timeline (`202` delivered vs. `429` throttled), and the Traffic Decision Breakdown ring chart.
+
+<p align="center">
+  <img src="./assets/ui-dashboard-overview.png" alt="PulseGate Control Plane Overview Dashboard" width="95%" />
+</p>
+
+### 2️⃣ Interactive Live Request Path & Bar Hover Inspection
+> Triggering a burst animates the exact request path (`React UI → FastAPI → Redis Limiter → PostgreSQL`), flags `429` throttling right at the Redis gate, and lets you hover any timeline bar to inspect its tenant and retry window.
+
+<p align="center">
+  <img src="./assets/ui-live-throttling.png" alt="Interactive Live Request Path and Bar Hover Inspection" width="95%" />
+</p>
+
+### 3️⃣ Webhook Configuration, 6x Burst Simulator & Audit Log
+> Register per-tenant limits, click **⚡ Simulate 6x Burst** to stress-test Redis rate limiting in one click, and inspect every decision persisted in PostgreSQL.
+
+<p align="center">
+  <img src="./assets/ui-controls-and-logs.png" alt="Webhook Controls, Burst Tester, and PostgreSQL Audit Log" width="95%" />
+</p>
+
+---
+
 ## 🛠️ Tech Stack Used
 
 ### 🚀 Core Application & Container Stack
@@ -164,6 +191,7 @@ If you want to explain this entire project in an interview—or understand it qu
 
 | Phase | Step | Jump To |
 |---|---|---|
+| **UI Preview** | Visual walkthrough of the live PulseGate Control Plane | <a href="#ui-preview">Real-Time UI Experience</a> |
 | **Local Setup** | Run 3-tier stack + Prometheus locally with Docker Compose | <a href="#step-1">Step 1: Local Quickstart</a> |
 | **Testing & Load** | Run `pytest` unit tests and `k6` rate-limit burst simulation | <a href="#step-2">Step 2: Tests & Load Testing</a> |
 | **AWS Provisioning** | Provision VPC, EKS, private RDS, ECR & OIDC with Terraform | <a href="#step-3">Step 3: Terraform Infrastructure</a> |
@@ -370,7 +398,7 @@ terraform destroy -auto-approve
 ├── app/
 │   ├── backend/                # FastAPI, SQLAlchemy, Redis rate limiter, /metrics, pytest
 │   └── frontend/               # React + Vite dashboard served via unprivileged Nginx
-├── assets/                     # Custom SVG banner, architecture, CI/CD, and hardening graphics
+├── assets/                     # Custom SVG diagrams + live UI preview screenshots (ui-*.png)
 ├── deploy/
 │   ├── argocd/                 # ArgoCD AppProject & Application
 │   ├── helm/pulsegate/         # Helm chart (HPA, PDB, NetworkPolicy, ExternalSecret, PreSync Job, ALB Ingress)
